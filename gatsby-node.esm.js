@@ -4,10 +4,19 @@ import {
     getIsRuntimeBuild,
 } from './src/utils/server'
 
-export const onCreateWebpackConfig = ({ actions }) => {
+export const onCreateWebpackConfig = ({ actions, getConfig }) => {
 
     // Get primitive value of current date and time.
     const buildDateTime = new Date().valueOf()
+
+    // Silence annoying warning.
+    const config = getConfig()
+    const miniCssExtractPlugin = config.plugins.find(
+        plugin => plugin.constructor.name === 'MiniCssExtractPlugin',
+    )
+    if (miniCssExtractPlugin) {
+        miniCssExtractPlugin.options.ignoreOrder = true
+    }
 
     actions.setWebpackConfig({
         plugins: [
