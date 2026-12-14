@@ -57,6 +57,6 @@
     "gatsby-plugin-sass": "^5.19.0",
     "jsdom": "^16.7.0",
     "sass": "^1.38.0",
-    "webpack": "^5.51.1"
+    "webpack": "^5.104.1"
   }
 }
